@@ -1,0 +1,295 @@
+/* bajeti.online: the app's Ledger tokens (docs/design/DESIGN_SYSTEM.md) in light, dark and increased contrast. */
+
+:root {
+  color-scheme: light dark;
+  --page: #F5F7FA;
+  --surface: #FFFFFF;
+  --line: #E1E5EC;
+  --text: #0B1020;
+  --text-secondary: #4A5568;
+  --accent: #087569;
+  --accent-fill: #38D6C5;
+  --on-accent: #0B1020;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0B1020;
+    --surface: #141C2F;
+    --line: #232D44;
+    --text: #EEF1F6;
+    --text-secondary: #A3AEC2;
+    --accent: #38D6C5;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --line: #7C879A;
+    --text: #000000;
+    --text-secondary: #2D3545;
+    --accent: #065E56;
+    --accent-fill: #1FB5A5;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --line: #67738B;
+    --text: #FFFFFF;
+    --text-secondary: #D0D7E3;
+    --accent: #7DE8DC;
+    --accent-fill: #5FE3D5;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.skip:focus { top: 0.75rem; }
+
+/* Header: the mark, the name, and two pages. */
+
+.site-header { border-bottom: 1px solid var(--line); }
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 22.4%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover { color: var(--text); }
+
+/* The current page is marked the way the app marks a selection: teal. */
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent-fill);
+}
+
+/* Content */
+
+main { padding-block: 3rem 4rem; }
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  margin: 2.75rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+p, ul { margin: 0 0 1rem; }
+
+ul { padding-left: 1.25rem; }
+
+li { margin-bottom: 0.5rem; }
+
+.lede {
+  font-size: 1.1875rem;
+  color: var(--text-secondary);
+}
+
+.meta {
+  margin-bottom: 2rem;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+/* Cards: flat, bordered, 16 px corners, like the app's. */
+
+.card {
+  margin: 2rem 0;
+  padding: 1.5rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.card h2 { margin-top: 0; }
+
+.card > :last-child { margin-bottom: 0; }
+
+.note {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover { filter: brightness(1.06); }
+
+/* Questions read like an inset grouped list: one card, rows divided by hairlines. */
+
+.list {
+  margin-top: 0;
+  padding: 0;
+}
+
+.list > div {
+  padding: 1.125rem 1.25rem;
+}
+
+.list > div + div { border-top: 1px solid var(--line); }
+
+.list p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Home */
+
+.home main { padding-block-start: 4.5rem; }
+
+.home .mark {
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 22.4%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.home h1 { font-size: 2.75rem; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+
+/* Footer */
+
+.site-footer {
+  padding-block: 2rem 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.site-footer p { margin-bottom: 0.5rem; }
+
+.site-footer a { color: var(--text-secondary); }
+
+@media (max-width: 30rem) {
+  main { padding-block-start: 2rem; }
+  h1 { font-size: 1.875rem; }
+  .home h1 { font-size: 2.25rem; }
+  .site-nav ul { gap: 1rem; }
+}
+
+@media print {
+  .site-header, .site-footer, .skip, .button { display: none; }
+  .card { border: 0; padding: 0; }
+}
